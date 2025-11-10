@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Page 1</title>
+</head>
+<body>
+<h1>Page 1</h1>
+<button onclick="location.reload()">Reload This Page</button>
+
+<script>
+window.addEventListener('storage', (event) => {
+    if (event.key === 'reloadTrigger') {
+        location.reload();
+    }
+});
+
+function triggerReload() {
+    localStorage.setItem('reloadTrigger', Date.now());
+}
+window.addEventListener('beforeunload', triggerReload);
+</script>
+</body>
+</html>
